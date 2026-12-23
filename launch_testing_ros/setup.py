@@ -1,17 +1,14 @@
-import glob
-
 from setuptools import find_packages
 from setuptools import setup
 
 setup(
     name='launch_testing_ros',
-    version='0.29.11',
+    version='0.31.1',
     packages=find_packages(exclude=['test']),
     py_modules=['launch_testing_ros_pytest_entrypoint'],
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/launch_testing_ros']),
         ('share/launch_testing_ros', ['package.xml']),
-        ('share/launch_testing_ros/examples', glob.glob('test/examples/[!_]*.*')),
     ],
     entry_points={
         'pytest11': ['launch_ros = launch_testing_ros_pytest_entrypoint'],
@@ -32,7 +29,7 @@ setup(
     ],
     description='Test the output of a ROS node.',
     long_description='A package providing utilities for writing ROS2 enabled launch tests.',
-    license='Apache License, Version 2.0',
+    license='Apache-2.0',
     extras_require={
         'test': [
             'pytest',
